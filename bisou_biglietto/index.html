@@ -3,423 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bisou · Dopamine Jewels</title>
-<meta name="claude:search" content="Biglietto da visita digitale di un brand di gioielli in stile profilo Instagram e link-in-bio. Si sfogliano foto dei gioielli in griglia e storie in evidenza, si apre lo shop e si salva il contatto. Palette rosso, rosa e blush con logo a nodo.">
-<meta name="description" content="Gioielli chunky smaltati a mano e placcati oro. Per una carica di dopamina, senza rinunciare alla qualità.">
+<title>bisou · contatti</title>
+<meta name="claude:search" content="Biglietto da visita digitale di un brand di gioielli: in alto una grande foto della designer, sotto il logo e una colonna di pulsanti per sito, Instagram, WhatsApp ed email. Stile link in bio, rosso, rosa e blush.">
 <meta name="theme-color" content="#FFF0F3">
 <link rel="icon" href="img/nodo.png">
-<meta property="og:title" content="bisou · Dopamine Jewels">
-<meta property="og:description" content="Gioielli chunky smaltati a mano e placcati oro.">
-<meta property="og:image" content="img/logo.png">
-
-<!--
-  FONT: nel brand kit Canva i font sono salvati solo come ID, senza nome.
-  Questi due sono sostituti provvisori scelti per somiglianza visiva:
-  sostituiscili con i nomi esatti del brand kit "Bisou" (Canva > Brand > Font).
--->
+<!-- Font provvisori: sostituire con i nomi esatti del brand kit Canva "Bisou" -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
-
 <style>
-  /* Palette ufficiale — brand kit 2026, pagina "Palette" */
+  /* Palette ufficiale brand kit 2026 */
   :root{
-    --rosso:#D10A2B;   /* Rosso Bisou: logo e accenti */
-    --rosa:#FFB6C8;    /* rosa per i dettagli */
-    --blush:#FFF0F3;   /* base */
-    --nero:#1A1016;    /* testo */
-    --bianco:#FFFFFF;
-    --font-titoli:"Gloock", Georgia, serif;          /* da sostituire col font del brand kit */
-    --font-mano:"Gaegu", "Comic Sans MS", cursive;   /* font scritto a mano (da confermare) */
+    --rosso:#D10A2B; --rosa:#FFB6C8; --blush:#FFF0F3; --nero:#1A1016; --bianco:#FFFFFF;
+    --titoli:"Gloock", Georgia, serif;
+    --mano:"Gaegu", "Comic Sans MS", cursive;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--blush);
-    color:var(--nero);
-    font-family:var(--font-mano);
-    font-size:18px;
-    line-height:1.35;
-    min-height:100vh;
-  }
+  body{background:var(--blush);color:var(--nero);font-family:var(--mano);font-size:18px;min-height:100vh}
   a{color:inherit;text-decoration:none}
-  img{display:block;max-width:100%}
+  .card{max-width:440px;margin:0 auto;background:var(--bianco);min-height:100vh;overflow:hidden}
 
-  .app{
-    max-width:480px;margin:0 auto;background:var(--bianco);
-    min-height:100vh;position:relative;overflow:hidden;
-    box-shadow:0 0 0 1px rgba(26,16,22,.06);
-  }
+  .foto{position:relative;aspect-ratio:4/5;background:var(--blush)}
+  .foto img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+  .foto::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;
+    background:linear-gradient(to top,var(--bianco),rgba(255,255,255,0))}
 
-  /* barra superiore stile app */
-  .topbar{
-    position:sticky;top:0;z-index:5;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:12px 16px;background:rgba(255,255,255,.92);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(26,16,22,.06);
-  }
-  .topbar .handle{font-family:var(--font-titoli);font-size:22px;display:flex;align-items:center;gap:6px}
-  .topbar .handle img{height:18px}
-  .icon-btn{
-    width:38px;height:38px;border-radius:50%;border:0;background:var(--blush);
-    display:grid;place-items:center;cursor:pointer;color:var(--nero)
-  }
-  .icon-btn svg{width:20px;height:20px}
+  .info{position:relative;text-align:center;padding:0 24px;margin-top:-58px}
+  .logo{height:96px;margin:0 auto;display:block}
+  .nome{font-size:22px;margin-top:4px}
+  .ruolo{font-size:16px;opacity:.6}
+  .claim{margin:14px auto 0;max-width:320px;font-size:17px;line-height:1.35}
 
-  /* nodo decorativo dietro l'header, come nel logo */
-  .header{position:relative;padding:22px 18px 6px}
-  .header::before{
-    content:"";position:absolute;right:-70px;top:-40px;width:260px;height:260px;
-    background:url(img/nodo.png) center/contain no-repeat;
-    opacity:.08;transform:rotate(-12deg);pointer-events:none;
-  }
+  .contatti{display:flex;flex-direction:column;gap:12px;padding:26px 24px 10px}
+  .c{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:999px;
+     background:var(--blush);font-size:19px;font-weight:700;transition:transform .15s,background .2s}
+  .c:hover{background:var(--rosa)}
+  .c:active{transform:scale(.98)}
+  .c svg{width:24px;height:24px;flex:0 0 auto;color:var(--rosso)}
+  .c span{flex:1}
+  .c small{font-weight:400;opacity:.6;font-size:15px}
+  .c.top{background:var(--rosso);color:var(--bianco)}
+  .c.top svg{color:var(--bianco)}
 
-  .profile{display:flex;align-items:center;gap:22px;position:relative}
-  .avatar{
-    flex:0 0 auto;width:96px;height:96px;border-radius:50%;padding:3px;
-    background:conic-gradient(var(--rosso),var(--rosa),var(--rosso),var(--rosa),var(--rosso));
-    cursor:pointer;
-  }
-  .avatar .in{
-    width:100%;height:100%;border-radius:50%;background:var(--blush);
-    border:3px solid var(--bianco);display:grid;place-items:center;overflow:hidden
-  }
-  .avatar .in img{width:62%}
-  .stats{flex:1;display:flex;justify-content:space-around;text-align:center}
-  .stats{gap:6px}
-  .stats>div{flex:1;min-width:0}
-  .stats b{display:block;font-family:var(--font-titoli);font-weight:400;font-size:20px;line-height:1.1}
-  .stats span{font-size:14px;line-height:1.1;display:block}
-
-  .bio{margin-top:14px;position:relative}
-  .bio .logo-word{height:64px;margin-left:-6px;width:auto;margin-bottom:4px}
-  .bio .cat{font-size:15px;opacity:.6}
-  .bio p{margin-top:4px}
-  .bio .link{color:var(--rosso);font-weight:700;display:inline-flex;align-items:center;gap:4px;margin-top:4px}
-  .bio .link svg{width:15px;height:15px}
-
-  .actions{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;margin-top:14px}
-  .btn{
-    border:0;border-radius:10px;padding:9px 10px;font:inherit;font-weight:700;font-size:16px;
-    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
-    background:var(--blush);color:var(--nero);transition:transform .15s ease, background .2s;
-  }
-  .btn:active{transform:scale(.97)}
-  .btn.primary{background:var(--rosso);color:var(--bianco)}
-  .btn svg{width:18px;height:18px}
-
-  /* highlights */
-  .highlights{display:flex;gap:16px;overflow-x:auto;padding:18px 18px 10px;scrollbar-width:none}
-  .highlights::-webkit-scrollbar{display:none}
-  .hl{flex:0 0 auto;width:70px;text-align:center;cursor:pointer;background:none;border:0;font:inherit;color:inherit}
-  .hl .ring{width:70px;height:70px;border-radius:50%;padding:2px;border:2px solid var(--rosa)}
-  .hl .ring img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-  .hl span{display:block;font-size:14px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-  /* tab */
-  .tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(26,16,22,.08);margin-top:6px}
-  .tab{
-    padding:12px 0;display:flex;justify-content:center;align-items:center;gap:6px;cursor:pointer;
-    background:none;border:0;font:inherit;font-size:16px;color:rgba(26,16,22,.45);
-    border-top:2px solid transparent;margin-top:-1px
-  }
-  .tab svg{width:18px;height:18px}
-  .tab[aria-selected="true"]{color:var(--nero);border-top-color:var(--nero)}
-
-  .panel[hidden]{display:none}
-
-  /* griglia foto */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-  .grid button{border:0;padding:0;background:var(--blush);aspect-ratio:4/5;overflow:hidden;cursor:pointer}
-  .grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-  .grid button:hover img{transform:scale(1.04)}
-
-  /* link-in-bio */
-  .links{padding:18px;display:flex;flex-direction:column;gap:12px}
-  .lk{
-    display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;
-    border-radius:16px;background:var(--blush);border:1.5px solid transparent;
-    transition:border-color .2s, transform .15s;
-  }
-  .lk:hover{border-color:var(--rosa)}
-  .lk:active{transform:scale(.98)}
-  .lk .ic{width:44px;height:44px;border-radius:12px;background:var(--bianco);display:grid;place-items:center;flex:0 0 auto;color:var(--rosso)}
-  .lk .ic svg{width:22px;height:22px}
-  .lk .ic img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-  .lk b{display:block;font-family:var(--font-titoli);font-weight:400;font-size:19px;line-height:1.15}
-  .lk small{font-size:15px;opacity:.65}
-  .lk .arr{margin-left:auto;color:var(--rosso)}
-  .lk.feature{background:var(--rosso);color:var(--bianco)}
-  .lk.feature .arr{color:var(--rosa)}
-
-  .about{margin:4px 18px 0;padding:18px;border-radius:18px;background:var(--nero);color:var(--bianco);position:relative;overflow:hidden}
-  .about h3{font-family:var(--font-titoli);font-weight:400;font-size:26px;line-height:1}
-  .about h3 em{font-style:normal;color:var(--rosa)}
-  .about p{margin-top:8px;font-size:16px;opacity:.9}
-  .about ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-  .about li{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 8px;text-align:center;font-size:14px}
-  .about li b{display:block;font-family:var(--font-titoli);font-weight:400;font-size:16px;color:var(--rosa)}
-
-  footer{padding:28px 18px 40px;text-align:center;font-size:14px;opacity:.6}
-  footer img{height:26px;margin:0 auto 8px;opacity:.9}
-
-  /* lightbox / storie */
-  .lb{
-    position:fixed;inset:0;z-index:20;background:rgba(26,16,22,.94);
-    display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px
-  }
-  .lb.open{display:flex}
-  .lb img{max-height:78vh;max-width:min(92vw,460px);border-radius:14px;object-fit:contain}
-  .lb .cap{color:var(--bianco);margin-top:12px;font-size:18px;text-align:center}
-  .lb .x{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.12);color:var(--bianco)}
-  .lb .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:var(--bianco)}
-  .lb .prev{left:10px}.lb .next{right:10px}
-  .lb .bar{position:absolute;top:10px;left:14px;right:64px;height:3px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden}
-  .lb .bar i{display:block;height:100%;width:0;background:var(--rosa)}
-  .lb.story .bar i{animation:fill 5s linear forwards}
-  @keyframes fill{to{width:100%}}
-
-  .toast{
-    position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;
-    background:var(--nero);color:var(--bianco);padding:10px 16px;border-radius:999px;
-    font-size:16px;transition:.3s;z-index:30;pointer-events:none
-  }
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  @media (min-width:520px){
-    body{padding:24px 0}
-    .app{border-radius:28px;min-height:auto}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  footer{text-align:center;padding:22px 0 34px;font-size:14px;opacity:.5}
+  @media (min-width:480px){body{padding:24px 0}.card{border-radius:28px;min-height:auto}}
 </style>
 </head>
 <body>
-<div class="app">
+<main class="card">
+  <div class="foto"><img src="img/ilaria.jpg" alt="Ilaria Mirani, founder di bisou"></div>
 
-  <header class="topbar">
-    <div class="handle"><img src="img/nodo.png" alt="">bisouthebrand</div>
-    <button class="icon-btn" id="shareTop" aria-label="Condividi">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>
-    </button>
-  </header>
-
-  <section class="header">
-    <div class="profile">
-      <button class="avatar" id="avatar" aria-label="Guarda le storie" style="border:0;background-color:transparent">
-        <div class="in"><img src="img/nodo.png" alt="Il nodo di Bisou"></div>
-      </button>
-      <div class="stats">
-        <div><b>100</b><span>pezzi a modello</span></div>
-        <div><b>oro</b><span>placcati</span></div>
-        <div><b>a mano</b><span>smaltati</span></div>
-      </div>
-    </div>
-
-    <div class="bio">
-      <img class="logo-word" src="img/logo.png" alt="bisou">
-      <div class="cat">Gioielli · Dopamine Jewels · est. 2026</div>
-      <p>Gioielli chunky smaltati a mano e placcati oro 💗<br>
-         Per una carica di dopamina, senza rinunciare alla qualità.<br>
-         Ogni modello è un’edizione di 100 pezzi, tutti un po’ diversi.</p>
-      <a class="link" href="https://www.bisouthebrand.it" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
-        bisouthebrand.it
-      </a>
-    </div>
-
-    <div class="actions">
-      <a class="btn primary" href="https://www.bisouthebrand.it" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        Shop
-      </a>
-      <button class="btn" id="saveContact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-        Salva contatto
-      </button>
-      <button class="btn" id="share" aria-label="Condividi">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-      </button>
-    </div>
-  </section>
-
-  <nav class="highlights" aria-label="In evidenza">
-    <button class="hl" data-story="0"><div class="ring"><img src="img/nodi-rosa.jpg" alt=""></div><span>Rosa</span></button>
-    <button class="hl" data-story="1"><div class="ring"><img src="img/anello-ranocchia-turchese.jpg" alt=""></div><span>Turchese</span></button>
-    <button class="hl" data-story="2"><div class="ring"><img src="img/orecchini-turchesi.jpg" alt=""></div><span>Orecchini</span></button>
-    <button class="hl" data-story="3"><div class="ring"><img src="img/anello-bicchiere.jpg" alt=""></div><span>Anelli</span></button>
-    <button class="hl" data-story="4"><div class="ring"><img src="img/collana-camicia.jpg" alt=""></div><span>Collane</span></button>
-    <button class="hl" data-story="5"><div class="ring"><img src="img/ilaria.jpg" alt=""></div><span>Chi sono</span></button>
-  </nav>
-
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" aria-controls="p-grid" id="t-grid">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Post
-    </button>
-    <button class="tab" role="tab" aria-selected="false" aria-controls="p-links" id="t-links">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Link
-    </button>
+  <div class="info">
+    <img class="logo" src="img/logo.png" alt="bisou">
+    <div class="nome">Ilaria Mirani</div>
+    <div class="ruolo">Founder &amp; Designer</div>
+    <p class="claim">Gioielli chunky smaltati a mano e placcati oro. Dopamine Jewels 💗</p>
   </div>
 
-  <section class="panel" id="p-grid" role="tabpanel">
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section class="panel" id="p-links" role="tabpanel" hidden>
-    <div class="links" id="links"></div>
-    <div class="about">
-      <h3>Il nodo <em>&amp;</em> la ranocchia</h3>
-      <p>Sono i simboli di Bisou: nati dalla rana e dal serpente, reinterpretati in stile essenziale. Il nodo può rappresentare il legame, ma anche una testa confusa e creativa.</p>
-      <ul>
-        <li><b>Di qualità</b>placcati oro</li>
-        <li><b>Colorato</b>dopamine dressing</li>
-        <li><b>Unico</b>edizioni da 100</li>
-      </ul>
-    </div>
-  </section>
-
-  <footer>
-    <img src="img/logo.png" alt="bisou">
-    Dopamine Jewels · www.bisouthebrand.it
-  </footer>
-</div>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto">
-  <div class="bar"><i id="lbBar"></i></div>
-  <button class="icon-btn x" id="lbClose" aria-label="Chiudi">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-  <button class="icon-btn nav prev" id="lbPrev" aria-label="Precedente">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
-  </button>
-  <img id="lbImg" alt="">
-  <div class="cap" id="lbCap"></div>
-  <button class="icon-btn nav next" id="lbNext" aria-label="Successiva">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
-  </button>
-</div>
-<div class="toast" id="toast"></div>
+  <nav class="contatti" id="contatti"></nav>
+  <footer>bisou · Dopamine Jewels</footer>
+</main>
 
 <script>
-/* ======== DATI DA COMPLETARE ========
-   Lascia vuoto ("") ciò che non vuoi mostrare: il pulsante sparisce da solo. */
-const CONTATTI = {
-  sito:      "https://www.bisouthebrand.it",
-  instagram: "",   // es. "https://instagram.com/tuohandle"
-  tiktok:    "",
-  whatsapp:  "",   // es. "393331234567" (solo numeri, con prefisso)
-  email:     ""
-};
-
-const FOTO = [
-  {src:"img/nodi-rosa.jpg",                 cap:"La ranocchia e il nodo, in rosa"},
-  {src:"img/orecchini-anello-turchese.jpg", cap:"Anello e orecchini turchesi"},
-  {src:"img/anello-bicchiere.jpg",          cap:"Anello rosa a pois"},
-  {src:"img/collana-selfie.jpg",            cap:"Collana con il nodo"},
-  {src:"img/anello-ranocchia-turchese.jpg", cap:"Anello turchese smaltato a mano"},
-  {src:"img/anello-mano.jpg",               cap:"Da indossare ogni giorno"},
-  {src:"img/orecchini-turchesi.jpg",        cap:"Orecchini placcati oro"},
-  {src:"img/collana-camicia.jpg",           cap:"La ranocchia al collo"},
-  {src:"img/ilaria.jpg",                    cap:"Ilaria, founder & designer"}
-];
-const STORIE = [0,4,6,2,7,8]; // indici di FOTO per gli highlights
-
-const ic = {
-  web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
-  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
-  tt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2 5 5 5"/></svg>',
-  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>',
-  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-  arr:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>'
-};
-
-/* link-in-bio */
-const L = [];
-if (CONTATTI.sito) L.push({cls:"feature", href:CONTATTI.sito, icon:'<img src="img/nodi-rosa.jpg" alt="">', t:"Shop online", s:"Tutte le collezioni su bisouthebrand.it"});
-if (CONTATTI.instagram) L.push({href:CONTATTI.instagram, icon:ic.ig, t:"Instagram", s:"Nuovi pezzi e dietro le quinte"});
-if (CONTATTI.tiktok) L.push({href:CONTATTI.tiktok, icon:ic.tt, t:"TikTok", s:"Come nascono i gioielli"});
-if (CONTATTI.whatsapp) L.push({href:"https://wa.me/"+CONTATTI.whatsapp, icon:ic.wa, t:"Scrivimi su WhatsApp", s:"Info, ordini e regali"});
-if (CONTATTI.email) L.push({href:"mailto:"+CONTATTI.email, icon:ic.mail, t:"Email", s:CONTATTI.email});
-document.getElementById("links").innerHTML = L.map(l =>
-  `<a class="lk ${l.cls||""}" href="${l.href}" target="_blank" rel="noopener">
-     <span class="ic">${l.icon}</span><span><b>${l.t}</b><small>${l.s}</small></span><span class="arr">${ic.arr}</span>
-   </a>`).join("");
-
-/* griglia */
-document.getElementById("grid").innerHTML = FOTO.map((f,i) =>
-  `<button data-i="${i}" aria-label="${f.cap}"><img src="${f.src}" alt="${f.cap}" loading="lazy"></button>`).join("");
-
-/* tab */
-const tabs = document.querySelectorAll(".tab");
-tabs.forEach(t => t.addEventListener("click", () => {
-  tabs.forEach(x => { x.setAttribute("aria-selected", x===t); document.getElementById(x.getAttribute("aria-controls")).hidden = x!==t; });
-}));
-
-/* lightbox + storie */
-const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"),
-      lbCap = document.getElementById("lbCap"), lbBar = document.getElementById("lbBar");
-let list = [], pos = 0, timer = null;
-function show(){
-  const f = FOTO[list[pos]];
-  lbImg.src = f.src; lbImg.alt = f.cap; lbCap.textContent = f.cap;
-  if (lb.classList.contains("story")){
-    lbBar.style.animation = "none"; void lbBar.offsetWidth; lbBar.style.animation = "";
-    clearTimeout(timer); timer = setTimeout(() => step(1), 5000);
-  }
+{
+  /* CONTATTI: compila i campi vuoti; quelli vuoti non vengono mostrati */
+  const C = {
+    sito:      "https://www.bisouthebrand.it",
+    instagram: "",   // es. "bisouthebrand" (solo il nome, senza @)
+    tiktok:    "",
+    whatsapp:  "",   // es. "393331234567"
+    email:     ""
+  };
+  const i = {
+    sito:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    tt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2 5 5 5"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+  };
+  const L = [];
+  if (C.sito)      L.push(["top", C.sito, i.sito, "Sito e shop", "bisouthebrand.it"]);
+  if (C.instagram) L.push(["", "https://instagram.com/"+C.instagram, i.ig, "Instagram", "@"+C.instagram]);
+  if (C.tiktok)    L.push(["", "https://tiktok.com/@"+C.tiktok, i.tt, "TikTok", "@"+C.tiktok]);
+  if (C.whatsapp)  L.push(["", "https://wa.me/"+C.whatsapp, i.wa, "WhatsApp", "+"+C.whatsapp]);
+  if (C.email)     L.push(["", "mailto:"+C.email, i.mail, "Email", C.email]);
+  document.getElementById("contatti").innerHTML = L.map(([cls,h,ic,t,s]) =>
+    `<a class="c ${cls}" href="${h}" target="_blank" rel="noopener">${ic}<span>${t}</span><small>${s}</small></a>`).join("");
 }
-function open(ids, start, story){
-  list = ids; pos = start; lb.classList.toggle("story", !!story);
-  lbBar.parentElement.style.display = story ? "" : "none";
-  lb.classList.add("open"); document.body.style.overflow = "hidden"; show();
-}
-function close(){ lb.classList.remove("open","story"); clearTimeout(timer); document.body.style.overflow = ""; }
-function step(d){
-  if (lb.classList.contains("story") && pos + d >= list.length) return close();
-  pos = (pos + d + list.length) % list.length; show();
-}
-document.getElementById("grid").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (b) open(FOTO.map((_,i)=>i), +b.dataset.i, false);
-});
-document.querySelectorAll(".hl").forEach(h => h.addEventListener("click", () => open(STORIE, +h.dataset.story, true)));
-document.getElementById("avatar").addEventListener("click", () => open(STORIE, 0, true));
-document.getElementById("lbClose").onclick = close;
-document.getElementById("lbPrev").onclick = () => step(-1);
-document.getElementById("lbNext").onclick = () => step(1);
-lb.addEventListener("click", e => { if (e.target === lb) close(); });
-document.addEventListener("keydown", e => {
-  if (!lb.classList.contains("open")) return;
-  if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1);
-});
-let tx = null;
-lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
-lb.addEventListener("touchend", e => { if (tx===null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); tx = null; });
-
-/* toast */
-function toast(m){ const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 2200); }
-
-/* condividi */
-async function share(){
-  const data = {title:"bisou · Dopamine Jewels", text:"Gioielli chunky smaltati a mano e placcati oro 💗", url:location.href};
-  try{
-    if (navigator.share) await navigator.share(data);
-    else { await navigator.clipboard.writeText(location.href); toast("Link copiato ✨"); }
-  }catch(e){}
-}
-document.getElementById("share").onclick = share;
-document.getElementById("shareTop").onclick = share;
-
-/* salva contatto (vCard) */
-document.getElementById("saveContact").onclick = () => {
-  const v = ["BEGIN:VCARD","VERSION:3.0","FN:bisou","ORG:bisou – Dopamine Jewels","NOTE:Gioielli chunky smaltati a mano e placcati oro"];
-  if (CONTATTI.sito) v.push("URL:"+CONTATTI.sito);
-  if (CONTATTI.email) v.push("EMAIL:"+CONTATTI.email);
-  if (CONTATTI.whatsapp) v.push("TEL;TYPE=CELL:+"+CONTATTI.whatsapp);
-  if (CONTATTI.instagram) v.push("X-SOCIALPROFILE;TYPE=instagram:"+CONTATTI.instagram);
-  v.push("END:VCARD");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([v.join("\r\n")], {type:"text/vcard"}));
-  a.download = "bisou.vcf"; a.click(); toast("Contatto scaricato 💌");
-};
 </script>
 </body>
 </html>
